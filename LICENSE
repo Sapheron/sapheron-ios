@@ -1,0 +1,93 @@
+SAPHERON APP KIT LICENSE
+
+Last updated 11 December 2026
+TechnoTaLim Platform and Services LLP · LLPIN ACM-1253
+
+The current version of this licence is at
+https://sapheron.com/legal/app-kit-license
+
+This licence is between you (the developer or business adding the kit to an
+app) and TechnoTaLim Platform and Services LLP, a Limited Liability
+Partnership registered in Kerala, India ("we", "us"). Sapheron is our
+product. The "App Kit" means the Sapheron chat and calling libraries for
+Android, iOS, Flutter and React Native, in the compiled form we publish,
+with their documentation and samples. By adding the App Kit to an app, you
+accept this licence.
+
+1. What you may do
+
+You may use the App Kit free of charge, for one purpose only: to connect an
+app to a Sapheron workspace, so that the app's users can chat and call with
+that workspace. Within that purpose you may:
+- add the App Kit to any number of your apps, including paid and commercial
+  apps;
+- ship the App Kit inside those apps to their users, as part of the app;
+- change the kit's look and settings in the ways the documentation
+  describes.
+The licence is non-exclusive, worldwide, and lasts as long as you follow it.
+
+2. What you may not do
+
+- No reverse engineering. Do not decompile, disassemble or try to get the
+  source code of the App Kit, except where the law allows it and does not
+  let this be waived.
+- No redistribution on its own. You may ship the App Kit only inside your
+  app. Do not publish, share or upload the kit by itself, or as part of
+  another library, kit or tool for developers.
+- No resale. Do not sell, rent or sublicense the App Kit, or charge anyone
+  for the kit itself.
+- No other services. Do not use the App Kit, or change it, to connect to
+  anything other than Sapheron.
+- No getting around limits. Do not remove or work around its security,
+  sign-in, or usage limits.
+
+3. Your workspace and the Sapheron terms
+
+The App Kit only works with a Sapheron workspace. Using it, and the chats,
+calls and data that go through it, also follows the Sapheron Terms of
+Service and the Privacy Policy. If this licence and the Terms differ, the
+Terms apply, except for the rules in section 2, which always apply to the
+kit. You are responsible for telling your app's users how their chats and
+calls are handled, for example in your app's privacy policy.
+
+4. Ownership
+
+We own the App Kit and all rights in it. This licence gives you the right to
+use it as described above, nothing more. The Sapheron name and logo may be
+used only to say that your app uses Sapheron.
+
+5. Provided as is
+
+The App Kit is provided "as is" and "as available", without warranties of
+any kind, as far as the law allows. We do not promise that it will be free
+of errors or work without interruption. As far as the law allows, we are not
+liable for any indirect or consequential loss arising from the App Kit, and
+our total liability for the App Kit is limited as set out in the Sapheron
+Terms of Service.
+
+6. Ending
+
+This licence ends automatically if you break it, or when your Sapheron
+workspace ends. You must then stop shipping new versions of your app that
+contain the App Kit. Copies already installed by your users may stay, but
+they will stop connecting once the workspace is closed.
+
+7. Changes
+
+We may update this licence, for example when we release new versions of the
+kit. We will show the new date at the top of this page. Using a version of
+the App Kit released after an update means you accept the updated licence.
+
+8. Contact
+
+Questions about this licence: sapheron@technotalim.com.
+
+------------------------------------------------------------------------
+
+TechnoTaLim Platform and Services LLP
+LLPIN ACM-1253 · GSTIN 32AAXFT5944K1ZF
+No. 13/215, R,S,T, Edakkazhiyoor P.O., Chavakkad, Thrissur,
+Kerala 680515, India
+
+WebRTC and the third-party code it includes are under their own licences,
+listed in THIRD_PARTY_LICENSES.md.
