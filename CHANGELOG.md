@@ -2,6 +2,9 @@
 
 ## 1.0.2 (2026-12-12)
 
+- Fixes a crash on iPhone when the chat first opens: in 1.0.0 and 1.0.1
+  the frameworks' resource bundles were packaged as links, so the kit
+  found no icons, fonts or sounds. Update from 1.0.0 or 1.0.1.
 - A signed-in user's own chat (from the website or another phone) opens
   when the chat starts, with its history, instead of after their first
   message.
