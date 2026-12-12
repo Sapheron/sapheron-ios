@@ -1,5 +1,19 @@
 # Changelog
 
+## 1.0.2 (2026-12-12)
+
+- A signed-in user's own chat (from the website or another phone) opens
+  when the chat starts, with its history, instead of after their first
+  message.
+- Words and icons in a box's own accent colour (chatbot buttons, a list
+  message's button, the + menu's icons) read at 4.5:1 or more on the chat:
+  lightened in dark mode, darkened for a pale accent in light mode.
+- Links in messages: on the visitor's own bubbles, in the bubble's text
+  colour (white on a dark accent); on the business's, in the accent,
+  darkened (light theme) or lightened (dark theme) to read 4.5:1.
+- A tap on a reply's quote glides to the quoted message, centres it and
+  outlines it (straight there with Reduce Motion), instead of jumping.
+
 ## 1.0.1 (2026-12-12)
 
 - `Sapheron.updateUser` takes `tags`, `labels` and `tagsHash`: a set your
