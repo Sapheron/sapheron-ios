@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.4 (2026-12-12)
+
+- A call shows in the chat as a call card, as in the Inbox: a round phone,
+  "Voice call", then "Missed" / "No answer" / "Declined" / "Didn't connect"
+  or its length, on the side of whoever called (red when it didn't connect;
+  the bubble's own colour on the visitor's side). Before, a call's line was
+  a grey note. A call's line no longer changes the agent name in the header.
+
 ## 1.0.3 (2026-12-12)
 
 - Links on the visitor's own bubbles are drawn in the bubble's text colour
