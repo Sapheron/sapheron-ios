@@ -6,7 +6,7 @@
 // this repository's GitHub release of the same version.
 import PackageDescription
 
-let version = "1.0.0"
+let version = "1.0.1"
 let base = "https://github.com/Sapheron/sapheron-ios/releases/download/\(version)"
 
 let package = Package(
@@ -20,13 +20,13 @@ let package = Package(
     ],
     targets: [
         .binaryTarget(name: "SapheronChat", url: "\(base)/SapheronChat.xcframework.zip",
-                      checksum: "9a486568b75014d93e34a8996cc45ad31c1fae55695ddb48953ba344f4e131fe"),
+                      checksum: "c0fe277f7ef8460848d3dc8683f86a8ed8e2dcc5cb9e336cebf0c70e7140271b"),
         .binaryTarget(name: "SapheronCalls", url: "\(base)/SapheronCalls.xcframework.zip",
-                      checksum: "43e83c84e2d693099c1f52502655cf4622c4d93e738abbf3c6878da3fd1f5f7f"),
+                      checksum: "b8a271e3cef9fd20cda0b28239385c21043da48150401cce02d2c1e52e201adc"),
         .binaryTarget(name: "SapheronWebRTC", url: "\(base)/SapheronWebRTC.xcframework.zip",
-                      checksum: "1c64a5e600cb4bff4494e9e8cb4d6c0027346c76b75be111f33ea66a1417dd18"),
+                      checksum: "f93565b9119e480612730d06509b0c9639c7ac43e03bdf2efb57a971268358c2"),
         .binaryTarget(name: "SapheronNotificationService", url: "\(base)/SapheronNotificationService.xcframework.zip",
-                      checksum: "8775f1449ddf7ac73a9e13445e91b8ebd154a68721fbe070fba1940933d948aa"),
+                      checksum: "c89f94c104d4322dd4c3d9b86c474d6fa737752919996e42074907053c87733f"),
         // Sapheron's own libwebrtc build (audio only, from Chrome's stable
         // WebRTC branch). Its licences: THIRD_PARTY_LICENSES.md.
         .binaryTarget(name: "WebRTC", url: "\(base)/WebRTC.xcframework.zip",

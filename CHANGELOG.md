@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.1 (2026-12-12)
+
+- `Sapheron.updateUser` takes `tags`, `labels` and `tagsHash`: a set your
+  server signed for the signed-in user, sent to Sapheron exactly as given
+  (1.0.0 had no way to send them, so only the signed user id arrived).
+- When Sapheron answers that a label isn't in the workspace yet, the same
+  details are sent again on the next start instead of being kept as sent.
+
 ## 1.0.0 (2026-12)
 
 First release of the Sapheron App Kit for iOS.

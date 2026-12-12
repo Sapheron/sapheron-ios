@@ -61,6 +61,9 @@ Sapheron.configure(boxKey: "wc_…")
 try await Sapheron.login(userId: "u_42", token: jwt)
 Sapheron.setTokenProvider { userId in await myServer.freshChatToken(for: userId) }
 Sapheron.updateUser(name: "Asha", email: "asha@example.com", fields: ["plan": "gold"])
+// Tags and labels your server signed for this user (after login), sent exactly as given:
+// tagsHash = hex HMAC-SHA256(identity secret, userId + "\ntags:" + tags.joined(",") + "\nlabels:" + labels.joined(","))
+Sapheron.updateUser(tags: ["plan-pro"], labels: ["Pro", "iOS"], tagsHash: signedHash)
 // Their picture, for the team's Inbox: a public https link (a new link, e.g. ?v=2,
 // to change it), a photo from the phone, or the `picture` claim in the signed token
 // (which wins over the link).
