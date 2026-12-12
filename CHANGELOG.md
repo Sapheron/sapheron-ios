@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.3 (2026-12-12)
+
+- Links on the visitor's own bubbles are drawn in the bubble's text colour
+  (white on a dark accent), underlined; 1.0.2 could still show them in the
+  system's link colour, which vanished on the accent.
+- The second tick shows the moment the team gets or reads a message: the
+  send's own answer ("sent") could arrive after the live "delivered"/"read"
+  and put the bubble back to one tick until the next history load. Ticks
+  never go back now.
+- The unread count changes as soon as the team replies, with the chat
+  closed too: the live connection is kept while the app is in front (as
+  the web chat), dropped in the background, and back at once on return.
+
 ## 1.0.2 (2026-12-12)
 
 - Fixes a crash on iPhone when the chat first opens: in 1.0.0 and 1.0.1
