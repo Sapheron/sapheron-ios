@@ -1,5 +1,56 @@
 # Changelog
 
+## 2.0.0 (2026-12-14)
+
+**Breaking:** the call engine moved to its own package.
+- `SapheronWebRTC` (Sapheron's own WebRTC build and `SapheronWebRTCEngine`)
+  is now the package github.com/Sapheron/sapheron-ios-webrtc, same version.
+  Apps that use it add that package and change the product's package from
+  `sapheron-ios` to `sapheron-ios-webrtc`; the code (`import SapheronWebRTC`)
+  stays the same.
+- Why: an app that already has WebRTC (flutter_webrtc, for example) could not
+  add sapheron-ios at all ("multiple packages declare targets with a
+  conflicting name: 'WebRTC'"). It now adds sapheron-ios alone and passes its
+  own `CallEngine`.
+
+New:
+- `SapheronCallOptions(voipPushes: .host)` for an app with its own PushKit
+  registry and calls of its own: the kit starts no registry; the app hands
+  Sapheron's call pushes to `SapheronCalls.handleVoIPPush` (check with
+  `isSapheronCallPush`) and must not report those to CallKit itself.
+- `handleVoIPPush` always reports the push to CallKit, also before calls are
+  on (the call then ends at once), so iOS keeps sending VoIP pushes.
+- A VoIP token passed to `setVoIPToken` before the chat is set up is kept and
+  sent once it is.
+- `SapheronCalls.defaultEngine`: the engine the Flutter and React Native
+  wrappers use when the app sets none.
+- `SapheronCalls.willHandleVoIPPush`: lets the wrappers turn calls on at
+  once when the app hands over a push that started it.
+- A ringing call no longer changes the phone's audio session; it is set up
+  on Answer. With call waiting, a Sapheron call ringing during another call
+  (the app's own, for example) leaves that call's sound alone.
+- A call answered from CallKit with the app closed or in the background
+  now opens on the kit's call page as soon as the app comes to the front.
+  Before, the page was never shown (no screen to present on yet) while the
+  call carried on. Back in the app during a call, the page shows again,
+  unless the person made it the bar at the top.
+- Calling back from the Phone app's Recents works:
+  - Sapheron calls now carry the kit's own CallKit handle
+    (`sapheron:<box>`, the box's name shown), so a tap is known.
+  - `SapheronCalls.isSapheronCallActivity(_:)` is new, for apps with
+    calls of their own.
+  - `handle(userActivity:)` now also takes `INStartAudioCallIntent`.
+  - A tap that cold-starts the app is kept until calls are on and the app
+    is in front.
+  - It calls when the box allows calls, and otherwise opens the chat.
+  - Calls from before 2.0.0 still match by the box's name.
+- Log lines when a call push is not taken (and why) or the call engine
+  fails.
+- `Hosts/FlutterWebRTC/SapheronHostWebRTCEngine.swift` (in the kit's source,
+  for apps to copy): a `CallEngine` on the app's own WebRTC (flutter_webrtc)
+  that changes no app-wide WebRTC setting and leaves the audio switch to the
+  app, so its own calls and Sapheron's can follow each other ("End & Accept").
+
 ## 1.0.4 (2026-12-12)
 
 - A call shows in the chat as a call card, as in the Inbox: a round phone,

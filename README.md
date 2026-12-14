@@ -9,8 +9,8 @@ The Sapheron chat box drawn natively inside your iPhone or iPad app: the same bo
 | Product | What it is |
 |---|---|
 | `SapheronChat` | The chat. It needs nothing else. |
-| `SapheronCalls` | Voice calls, with CallKit or the kit's own call screen. Add a call engine: `SapheronWebRTC`. |
-| `SapheronWebRTC` | The call engine: Sapheron's own WebRTC build (audio only, Opus) and its adapter. |
+| `SapheronCalls` | Voice calls, with CallKit or the kit's own call screen. Add a call engine: `SapheronWebRTC` from [sapheron-ios-webrtc](https://github.com/Sapheron/sapheron-ios-webrtc), or your own. |
+| `SapheronWebRTC` (package `sapheron-ios-webrtc`, since 2.0.0) | The call engine: Sapheron's own WebRTC build (audio only, Opus) and its adapter. |
 | `SapheronNotificationService` | A small helper for a Notification Service Extension: badge, grouping and the business as sender. |
 
 ## Install
@@ -23,19 +23,21 @@ In Xcode, choose **File → Add Package Dependencies**, enter
 https://github.com/Sapheron/sapheron-ios
 ```
 
-choose **Up to Next Major Version** from `1.0.0`, and add the products you need to your app target (`SapheronNotificationService` goes to your Notification Service Extension).
+choose **Up to Next Major Version** from `2.0.0`, and add the products you need to your app target (`SapheronNotificationService` goes to your Notification Service Extension).
 
 Or in a `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Sapheron/sapheron-ios", from: "1.0.0"),
+    .package(url: "https://github.com/Sapheron/sapheron-ios", exact: "2.0.0"),
+    // The call engine, same version (leave it out if the app has its own WebRTC):
+    .package(url: "https://github.com/Sapheron/sapheron-ios-webrtc", exact: "2.0.0"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
         .product(name: "SapheronChat", package: "sapheron-ios"),
         .product(name: "SapheronCalls", package: "sapheron-ios"),
-        .product(name: "SapheronWebRTC", package: "sapheron-ios"),
+        .product(name: "SapheronWebRTC", package: "sapheron-ios-webrtc"),
     ]),
 ]
 ```
@@ -175,12 +177,12 @@ SapheronCalls.enable(engine: SapheronWebRTCEngine()) // after Sapheron.configure
   - `NSMicrophoneUsageDescription`.
 - **Ringing:** a team call rings through CallKit, even when the app is closed. Each VoIP push is reported to CallKit at once, as Apple requires.
 - **Calls in the Phone app's Recents:** on by default (`SapheronCallOptions(includesCallsInRecents: false)` turns it off). Pass `NSUserActivity` from `scene(_:continue:)` to `SapheronCalls.handle(userActivity:)`: a tap in Recents opens the chat and calls.
-- **Your own PushKit registry:** if the app already runs one, pass Sapheron's pushes to `SapheronCalls.handleVoIPPush(_:completion:)` and its token to `SapheronCalls.setVoIPToken(_:)`. Use `SapheronCalls.isSapheronCallPush(_:)` to tell them apart.
+- **Your own PushKit registry** (the app has calls of its own): use `SapheronCallOptions(voipPushes: .host)`, so the kit starts no registry. In the app's `pushRegistry(_:didReceiveIncomingPushWith:for:completion:)`, if `SapheronCalls.isSapheronCallPush(payload.dictionaryPayload)`, call `SapheronCalls.handleVoIPPush(payload.dictionaryPayload, completion: completion)` and return: the kit reports that call to CallKit, so the app must not. Other pushes are the app's. Pass the token from `pushRegistry(_:didUpdate:for:)` to `SapheronCalls.setVoIPToken(_:)`.
 - **Where CallKit may not be used** (the China App Store), use `SapheronCallOptions(useCallKit: false)`:
   - the kit's own screen rings while the app is open;
   - team calls cannot ring a closed app.
 - **The call engine:**
-  - `SapheronWebRTC` is the engine: Sapheron's own libwebrtc build (`WebRTC.xcframework`) and a small adapter.
+  - `SapheronWebRTC` (package sapheron-ios-webrtc) is the engine: Sapheron's own libwebrtc build (`WebRTC.xcframework`) and a small adapter. An app that already has WebRTC (flutter_webrtc, for example) leaves that package out, since an app can hold only one `WebRTC`, and implements `CallEngine` on its own WebRTC.
     - Audio starts only when CallKit turns the call's audio on (`useManualAudio`).
     - One microphone track, Opus, unified plan, max-bundle, rtcp-mux, gathering continually.
     - Licences: WebRTC (BSD) and the code it bundles are listed in `THIRD_PARTY_LICENSES.md`, which also ships inside `SapheronWebRTC.xcframework`. Show it with your app's other notices.
