@@ -23,15 +23,15 @@ In Xcode, choose **File → Add Package Dependencies**, enter
 https://github.com/Sapheron/sapheron-ios
 ```
 
-choose **Up to Next Major Version** from `2.0.0`, and add the products you need to your app target (`SapheronNotificationService` goes to your Notification Service Extension).
+choose **Up to Next Major Version** from `2.0.1`, and add the products you need to your app target (`SapheronNotificationService` goes to your Notification Service Extension).
 
 Or in a `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Sapheron/sapheron-ios", exact: "2.0.0"),
+    .package(url: "https://github.com/Sapheron/sapheron-ios", exact: "2.0.1"),
     // The call engine, same version (leave it out if the app has its own WebRTC):
-    .package(url: "https://github.com/Sapheron/sapheron-ios-webrtc", exact: "2.0.0"),
+    .package(url: "https://github.com/Sapheron/sapheron-ios-webrtc", exact: "2.0.1"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [
@@ -194,6 +194,56 @@ SapheronCalls.enable(engine: SapheronWebRTCEngine()) // after Sapheron.configure
     - the 30 s give-up;
     - the 40 kbps cap;
     - "answered elsewhere".
+
+#### Apps with calls of their own
+
+An app that has its own CallKit calls shares its one `CXProvider` with the kit. Apple allows one provider per app: with two, iOS 27 sends every Answer and End to the newer one, so the app's calls could not be answered or ended.
+
+- Call `SapheronCalls.useProvider(_:)` first, in `application(_:didFinishLaunchingWithOptions:)`, before calls are turned on (and before plugins register). The kit then reports its calls through that provider; it never makes one and never sets its delegate.
+- The provider's configuration is the app's: the kit's `includesCallsInRecents`, icon and ringtone options are not used.
+- In the app's `CXProviderDelegate`, hand each action to the kit first; `perform(_:)` returns false for the app's own calls and leaves those actions alone:
+
+```swift
+import AVFoundation
+import CallKit
+import SapheronCalls
+
+final class Calls: NSObject, CXProviderDelegate {
+    let provider = CXProvider(configuration: CXProviderConfiguration())
+
+    override init() {
+        super.init()
+        provider.setDelegate(self, queue: .main)
+        SapheronCalls.useProvider(provider) // before SapheronCalls.enable
+    }
+
+    func provider(_ provider: CXProvider, perform action: CXAnswerCallAction) {
+        if SapheronCalls.perform(action) { return } // the kit's call
+        // …answer the app's own call
+    }
+    func provider(_ provider: CXProvider, perform action: CXEndCallAction) {
+        if SapheronCalls.perform(action) { return }
+        // …end the app's own call
+    }
+    // The same for CXStartCallAction, CXSetMutedCallAction and CXSetHeldCallAction.
+
+    func provider(_ provider: CXProvider, didActivate audioSession: AVAudioSession) {
+        SapheronCalls.providerDidActivate(audioSession) // acts only for the kit's call
+        // …the app's own call's audio
+    }
+    func provider(_ provider: CXProvider, didDeactivate audioSession: AVAudioSession) {
+        SapheronCalls.providerDidDeactivate(audioSession)
+        // …
+    }
+    func providerDidReset(_ provider: CXProvider) {
+        SapheronCalls.providerDidReset()
+        // …end the app's own calls
+    }
+}
+```
+
+- `SapheronCalls.owns(_:)` tells whether a call's `UUID` is one of the kit's.
+- ⚠ Don't also report the kit's calls, or make a second provider for them: use `voipPushes: .host` (above) when the app has its own PushKit registry.
 
 ## Privacy
 

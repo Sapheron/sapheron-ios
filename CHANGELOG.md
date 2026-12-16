@@ -1,5 +1,39 @@
 # Changelog
 
+## 2.0.1 (2026-12-16)
+
+Fixed: in an app with CallKit calls of its own, Answer only opened the app
+and the ring never stopped (iPhone, iOS 27). The app and the kit each had a
+`CXProvider`; Apple allows one per app, and iOS 27 sends every Answer and
+End to the newer one, even for the other provider's calls. The kit's
+provider took the app's actions.
+
+New, for an app with calls of its own:
+- `SapheronCalls.useProvider(_:)`: the app's one provider, shared with the
+  kit. Call it at launch, before calls are on; the kit then reports its
+  calls through it, never makes a provider and never sets its delegate.
+- `SapheronCalls.perform(_:)`: from the app's `CXProviderDelegate`, first
+  thing in each perform; true when the action was for one of the kit's calls.
+- `SapheronCalls.providerDidActivate(_:)`, `providerDidDeactivate(_:)` and
+  `providerDidReset()`: the app's audio and reset callbacks, handed on.
+- `SapheronCalls.owns(_:)`: is this CallKit call one of the kit's?
+
+Also:
+- The kit's own provider now fails, never fulfils, an action for a call it
+  didn't report or start.
+- A call push the kit can't take (calls off) uses the app's shared provider
+  when it has one.
+- A call push for a call already ringing (the chat's stream brought it
+  first) no longer shows a second incoming call.
+
+Fixed in the chat: a short message of the visitor's (a "Hi") could show its
+time on a line of its own and cover the top of the next message, now and
+then. The list sets its rows on the screen's pixels, so a bubble's box can
+come a third of a point narrower than it was measured, and its words broke
+their lines again there. Words now break their lines at the box's whole
+points (+ half a point) when measured and when drawn, and a bubble's widest
+is whole points too, so a bubble lays out the same wherever it lands.
+
 ## 2.0.0 (2026-12-14)
 
 **Breaking:** the call engine moved to its own package.
