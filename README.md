@@ -23,15 +23,15 @@ In Xcode, choose **File → Add Package Dependencies**, enter
 https://github.com/Sapheron/sapheron-ios
 ```
 
-choose **Up to Next Major Version** from `2.0.1`, and add the products you need to your app target (`SapheronNotificationService` goes to your Notification Service Extension).
+choose **Up to Next Major Version** from `2.0.2`, and add the products you need to your app target (`SapheronNotificationService` goes to your Notification Service Extension).
 
 Or in a `Package.swift`:
 
 ```swift
 dependencies: [
-    .package(url: "https://github.com/Sapheron/sapheron-ios", exact: "2.0.1"),
+    .package(url: "https://github.com/Sapheron/sapheron-ios", exact: "2.0.2"),
     // The call engine, same version (leave it out if the app has its own WebRTC):
-    .package(url: "https://github.com/Sapheron/sapheron-ios-webrtc", exact: "2.0.1"),
+    .package(url: "https://github.com/Sapheron/sapheron-ios-webrtc", exact: "2.0.2"),
 ],
 targets: [
     .target(name: "MyApp", dependencies: [

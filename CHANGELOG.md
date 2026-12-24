@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.0.2 (2026-12-24)
+
+New: a message that brings one of Sapheron's own tutorial films shows it as
+a card: the film's picture with a play mark and its length, the title under
+it. A tap opens the video. The bare link line is not shown as well. Every
+other link and message is drawn as before. No change in your code; the
+words "Watch the video" (VoiceOver) can be set as `watchVideo`.
+
 ## 2.0.1 (2026-12-16)
 
 Fixed: in an app with CallKit calls of its own, Answer only opened the app

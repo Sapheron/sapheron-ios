@@ -11,7 +11,7 @@
 // its own engine, without two "WebRTC" targets.
 import PackageDescription
 
-let version = "2.0.1"
+let version = "2.0.2"
 let base = "https://github.com/Sapheron/sapheron-ios/releases/download/\(version)"
 
 let package = Package(
@@ -24,10 +24,10 @@ let package = Package(
     ],
     targets: [
         .binaryTarget(name: "SapheronChat", url: "\(base)/SapheronChat.xcframework.zip",
-                      checksum: "13101943378df0185355983b940de79c08dcfd28f58b5e4f8050e97b430cde01"),
+                      checksum: "ae10ee9126bb22a7d250ab3d6704f5de73853bf4a67145f6ff1fb5b5477653d7"),
         .binaryTarget(name: "SapheronCalls", url: "\(base)/SapheronCalls.xcframework.zip",
-                      checksum: "08d76f75bb12bf3e601ddc5d018e9bc25eca6b90c04465e5fa26cd812bf50700"),
+                      checksum: "ab6bb722bcc54405e52a4139d9c7f6b6fb090997250bee5f0bf7f549f5c1f9c2"),
         .binaryTarget(name: "SapheronNotificationService", url: "\(base)/SapheronNotificationService.xcframework.zip",
-                      checksum: "acbdf530b64f7a86322013a1c6a46ecb228d84d8507f72e0df73c2adacd2fd15"),
+                      checksum: "4def24cb5283525477fd4a6210387a788252d84b610231fb9571980ed51279ee"),
     ]
 )
